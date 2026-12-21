@@ -3,7 +3,7 @@ const STORAGE_KEY = "audivia_lang";
 
 const I18N = {
   id: {
-    logo: "AUDIVIA", nav_home: "Beranda", nav_try: "Coba", nav_flow: "Alur", nav_result: "Hasil", nav_eval: "Evaluasi",
+    logo: "AUDIVIUM", nav_home: "Beranda", nav_try: "Coba", nav_flow: "Alur", nav_result: "Hasil", nav_eval: "Evaluasi",
     hero_title: "Membersihkan noise dengan filter low-pass digital",
     hero_lead: "Audio dianalisis lewat FFT dan spektrogram disaring dengan filter Butterworth IIR dan FIR.",
     btn_try: "Coba audiomu", btn_flow: "Lihat alur", wave_cap: "Bentuk gelombang rekaman asli (30 detik pertama).",
@@ -23,7 +23,7 @@ const I18N = {
     st_proc: "Memproses audio...", st_done: "Selesai diproses."
   },
   en: {
-    logo: "AUDIVIA", nav_home: "Home", nav_try: "Try", nav_flow: "Flow", nav_result: "Results", nav_eval: "Evaluation",
+    logo: "AUDIVIUM", nav_home: "Home", nav_try: "Try", nav_flow: "Flow", nav_result: "Results", nav_eval: "Evaluation",
     hero_title: "Cleaning audio noise with digital low-pass filters",
     hero_lead: "Audio is analyzed via FFT and spectrogram then filtered with Butterworth IIR and windowed FIR.",
     btn_try: "Try your audio", btn_flow: "See flow", wave_cap: "Original recording waveform (first 30 seconds).",
@@ -43,7 +43,7 @@ const I18N = {
     st_proc: "Processing audio...", st_done: "Processing complete."
   },
   zh: {
-    logo: "AUDIVIA", nav_home: "首页", nav_try: "试用", nav_flow: "流程", nav_result: "结果", nav_eval: "评估",
+    logo: "AUDIVIUM", nav_home: "首页", nav_try: "试用", nav_flow: "流程", nav_result: "结果", nav_eval: "评估",
     hero_title: "使用数字低通滤波器消除音频噪声",
     hero_lead: "通过 FFT 和语谱图分析音频，并使用巴特沃斯 IIR 与窗函数 FIR 低通滤波器处理。",
     btn_try: "试用你的音频", btn_flow: "查看流程", wave_cap: "原始录音波形（前 30 秒）。",
