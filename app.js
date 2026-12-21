@@ -5,7 +5,7 @@ const I18N = {
   id: {
     logo: "AUDIVIA", nav_home: "Beranda", nav_try: "Coba", nav_flow: "Alur", nav_result: "Hasil", nav_eval: "Evaluasi",
     hero_title: "Membersihkan noise dengan filter low-pass digital",
-    hero_lead: "Satu rekaman suara dianalisis lewat FFT dan spektrogram disaring dengan filter Butterworth IIR dan FIR.",
+    hero_lead: "Audio dianalisis lewat FFT dan spektrogram disaring dengan filter Butterworth IIR dan FIR.",
     btn_try: "Coba audiomu", btn_flow: "Lihat alur", wave_cap: "Bentuk gelombang rekaman asli (30 detik pertama).",
     f_fs: "Sampling rate", f_dur: "Durasi", f_n: "Jumlah sampel", f_cut: "Cutoff LPF",
     try_h: "Coba dengan audiomu",
@@ -15,7 +15,7 @@ const I18N = {
     h_eval: "Evaluasi", th_metric: "Metrik", m_snr: "SNR est. (dB)", m_rmse: "RMSE vs Asli",
     s_ori: "Asli", s_iir: "Butterworth IIR", s_fir: "FIR window",
     h_time: "Domain waktu", h_spec: "Spektrum frekuensi", h_sg: "Spektrogram",
-    flow_h: "Alur pengerjaan",
+    flow_h: "Alur Pemrosesan",
     st1t: "Muat dan normalisasi", st1: "File audio didekode ke mono lalu dinormalisasi ke rentang −1 sampai 1.",
     st2t: "Analisis spektrum", st2: "FFT dengan window, spektrogram, dan distribusi energi frekuensi.",
     st3t: "Desain filter", st3: "Butterworth IIR (biquad cascade) dan FIR windowed-sinc low-pass.",
