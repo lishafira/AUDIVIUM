@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>AUDIVIA - Audio Filtering dengan LPF</title>
+<meta name="description" content="Analisis rekaman audio dengan FFT dan spektrogram, filter low-pass Butterworth IIR dan FIR window">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="hero" id="top">
+  <i class="dots d1"></i><i class="dots d2"></i>
+  <svg class="deco" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="720" cy="-30" r="200"/><circle cx="720" cy="-30" r="130"/>
+    <polyline points="500,800 680,520 860,800"/><polyline points="560,800 680,610 800,800"/>
+  </svg>
+  <nav class="nav">
+    <a class="logo" href="#top" data-i18n="logo">AUDIVIA</a>
+    <div class="links">
+      <a href="#top" data-i18n="nav_home">Beranda</a>
+      <a href="#coba" data-i18n="nav_try">Coba</a>
+      <a href="#alur" data-i18n="nav_flow">Alur</a>
+      <a href="#hasil" data-i18n="nav_result">Hasil</a>
+      <a href="#evaluasi" data-i18n="nav_eval">Evaluasi</a>
+      <span class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="id" class="on">Indonesia</button>
+        <button type="button" data-lang="en">English</button>
+        <button type="button" data-lang="zh">中文</button>
+      </span>
+    </div>
+  </nav>
+  <div class="hero-in">
+    <div>
+      <h1 data-i18n="hero_title">Membersihkan noise audio dengan filter low-pass digital</h1>
+      <p class="lead" data-i18n="hero_lead">Tugas Besar Pengolahan Sinyal. Satu rekaman suara dianalisis lewat FFT dan spektrogram, lalu disaring dengan dua jenis filter: Butterworth IIR dan FIR window.</p>
+      <div class="cta">
+        <a class="btn solid" href="#coba" data-i18n="btn_try">Coba audiomu</a>
+        <a class="btn" href="#alur" data-i18n="btn_flow">Lihat alur</a>
+      </div>
+    </div>
+    <div>
+      <svg class="art" viewBox="0 0 560 420" role="img" aria-label="Ilustrasi gelombang dan respons LPF">
+        <rect class="gl" x="8" y="50" width="250" height="330" rx="10"/>
+        <rect class="gl" x="302" y="10" width="250" height="330" rx="10"/>
+        <path d="M24 215 Q60 110 96 215 T168 215 T240 215" fill="none" stroke="#FFB45E" stroke-width="3.5"/>
+        <text x="24" y="92">WAV · 48 kHz</text>
+        <rect x="24" y="330" width="56" height="26" rx="13" fill="#A084FF"/><text x="38" y="348">IIR</text>
+        <rect x="90" y="330" width="56" height="26" rx="13" fill="#3DDBC4"/><text x="105" y="348" style="fill:#0A0715">FIR</text>
+        <line x1="322" y1="318" x2="534" y2="318" stroke="#fff" opacity=".3"/>
+        <path d="M322 140 H400 C440 140 450 150 462 200 S490 290 540 306" fill="none" stroke="#3DDBC4" stroke-width="4" stroke-linecap="round"/>
+        <line x1="430" y1="100" x2="430" y2="318" stroke="#fff" stroke-dasharray="6 6" opacity=".5"/><text x="438" y="116">fc = 3.5 kHz</text>
+        <circle cx="505" cy="52" r="26" fill="#fff" opacity=".92"/><text x="505" y="57" text-anchor="middle" style="fill:#2A0C86">LPF</text>
+      </svg>
+      <p class="wave-cap" data-i18n="wave_cap">Bentuk gelombang rekaman asli (30 detik pertama).</p>
+    </div>
+  </div>
+  <svg class="swoosh" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C200 10 420 20 640 70 S1100 130 1440 40 V120 H0Z"/></svg>
+</header>
+
+<main>
+  <dl class="facts">
+    <div><dt data-i18n="f_fs">Sampling rate</dt><dd>48.000 Hz</dd></div>
+    <div><dt data-i18n="f_dur">Durasi</dt><dd>54,21 s</dd></div>
+    <div><dt data-i18n="f_n">Jumlah sampel</dt><dd>2.602.194</dd></div>
+    <div><dt data-i18n="f_cut">Cutoff LPF</dt><dd>3.500 Hz</dd></div>
+  </dl>
+
+  <section id="coba">
+    <h2 data-i18n="try_h">Coba dengan audiomu</h2>
+    <p data-i18n="try_p">Unggah rekaman (WAV, MP3, M4A, atau format lain yang dibaca browser-mu). Semuanya diproses di perangkatmu dan tidak dikirim ke server. Audio yang lebih panjang dari 60 detik dipotong ke 60 detik pertama.</p>
+    <label class="drop" id="drop">
+      <input type="file" id="f" accept="audio/*">
+      <span id="fname" data-i18n="drop">Pilih file audio atau tarik ke sini</span>
+    </label>
+    <div class="ctl">
+      <label><span data-i18n="l_cut">Cutoff:</span> <output id="oc">3500</output> Hz<input type="range" id="cut" min="200" max="20000" step="50" value="3500"></label>
+      <label><span data-i18n="l_ord">Orde Butterworth IIR:</span> <output id="oo">6</output><input type="range" id="ord" min="2" max="10" step="1" value="6"></label>
+      <label><span data-i18n="l_tap">Jumlah tap FIR:</span> <output id="ot">101</output><input type="range" id="tap" min="21" max="301" step="2" value="101"></label>
+      <label><span data-i18n="l_win">Window FIR</span><select id="win"><option value="hann">Hann</option><option value="hamming">Hamming</option><option value="blackman">Blackman</option></select></label>
+    </div>
+    <p id="st" class="muted" role="status"></p>
+
+    <div id="res" hidden>
+      <h3 data-i18n="h_listen">Dengarkan dan simpan</h3>
+      <div class="row">
+        <button type="button" data-k="0" data-i18n="b_play0">Putar asli</button>
+        <button type="button" data-k="1" data-i18n="b_play1">Putar Butterworth IIR</button>
+        <button type="button" data-k="2" data-i18n="b_play2">Putar FIR window</button>
+        <button type="button" id="stp" data-i18n="b_stop">Berhenti</button>
+        <button type="button" id="dl" data-i18n="b_save">Unduh hasil (.wav)</button>
+      </div>
+
+      <h3 id="evaluasi" data-i18n="h_eval">Evaluasi</h3>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_metric">Metrik</th>
+              <th data-i18n="s_ori">Asli</th>
+              <th data-i18n="s_iir">Butterworth IIR</th>
+              <th data-i18n="s_fir">FIR window</th>
+            </tr>
+          </thead>
+          <tbody id="mt"></tbody>
+        </table>
+      </div>
+      <p class="muted">
+        <span class="dot" style="background:var(--before)"></span><span data-i18n="s_ori">Asli</span>
+        <span class="dot" style="background:var(--accent)"></span><span data-i18n="s_iir">Butterworth IIR</span>
+        <span class="dot" style="background:var(--after)"></span><span data-i18n="s_fir">FIR window</span>.
+      </p>
+
+      <h3 id="hasil" data-i18n="h_time">Domain waktu</h3>
+      <canvas id="cw" width="1200" height="240"></canvas>
+
+      <h3 style="margin-top:1.5rem" data-i18n="h_spec">Spektrum frekuensi</h3>
+      <canvas id="cs" width="1200" height="380"></canvas>
+
+      <h3 style="margin-top:1.5rem" data-i18n="h_sg">Spektrogram</h3>
+      <div class="sg">
+        <figure><canvas id="g0" width="400" height="220"></canvas><figcaption data-i18n="s_ori">Asli</figcaption></figure>
+        <figure><canvas id="g1" width="400" height="220"></canvas><figcaption data-i18n="s_iir">Butterworth IIR</figcaption></figure>
+        <figure><canvas id="g2" width="400" height="220"></canvas><figcaption data-i18n="s_fir">FIR window</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="alur">
+    <h2 data-i18n="flow_h">Alur pengerjaan</h2>
+    <ol class="steps">
+      <li><div><b data-i18n="st1t">Muat dan normalisasi</b><span data-i18n="st1">File audio didekode ke mono lalu dinormalisasi ke rentang −1 sampai 1.</span></div></li>
+      <li><div><b data-i18n="st2t">Analisis spektrum</b><span data-i18n="st2">FFT dengan window, spektrogram, dan distribusi energi frekuensi.</span></div></li>
+      <li><div><b data-i18n="st3t">Desain filter</b><span data-i18n="st3">Butterworth IIR (biquad cascade) dan FIR windowed-sinc low-pass.</span></div></li>
+      <li><div><b data-i18n="st4t">Filtering &amp; evaluasi</b><span data-i18n="st4">Hitung estimasi SNR (frame terhening) dan RMSE relatif terhadap sinyal asli.</span></div></li>
+    </ol>
+  </section>
+</main>
+
+<footer>AUDIVIA · Pengolahan Sinyal · Pemrosesan lokal di browser</footer>
+</body>
+</html>
