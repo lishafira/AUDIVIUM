@@ -291,6 +291,8 @@ function runPipeline() {
   drawSpectrogram($("g1"), sig.iir);
   drawSpectrogram($("g2"), sig.fir);
 
+  $("nav-hasil").hidden = false;
+  $("nav-evaluasi").hidden = false;
   res.hidden = false;
   st.textContent = I18N[curLang].st_done;
 }
